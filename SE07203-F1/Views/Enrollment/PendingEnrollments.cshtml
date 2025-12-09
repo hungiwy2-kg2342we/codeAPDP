@@ -1,0 +1,44 @@
+﻿@model List<SE07203_F1.Models.Enrollment>
+@{
+    ViewData["Title"] = "Xác nhận đăng ký";
+}
+
+<h2>Danh sách đăng ký cần xác nhận</h2>
+
+@if (TempData["Success"] != null)
+{
+    <div class="alert alert-success">@TempData["Success"]</div>
+}
+
+<table class="table table-bordered">
+    <thead>
+        <tr>
+            <th>Enrollment ID</th>
+            <th>Student ID</th>
+            <th>Class Section ID</th>
+            <th>Request Date</th>
+            <th>Notes</th>
+            <th>Action</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td>@item.Id</td>
+                <td>@item.StudentId</td>
+                <td>@item.ClassSectionId</td>
+                <td>@item.RequestDate</td>
+                <td>@item.Notes</td>
+                <td>
+                    <form asp-action="Confirm" method="post">
+                        <input type="hidden" name="id" value="@item.Id" />
+                        <input type="hidden" name="accountId" value="1" /> <!-- ID người xác nhận -->
+                        <input type="text" name="notes" placeholder="Ghi chú" class="form-control mb-1" />
+                        <button type="submit" class="btn btn-success btn-sm">Xác nhận</button>
+                    </form>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

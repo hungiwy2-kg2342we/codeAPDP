@@ -1,0 +1,26 @@
+﻿@{
+    ViewData["Title"] = "Đăng ký khóa học";
+}
+
+<h2>Đăng ký khóa học</h2>
+
+@if (TempData["Success"] != null)
+{
+    <div class="alert alert-success">@TempData["Success"]</div>
+}
+
+<form asp-action="Register" method="post">
+    <div class="mb-3">
+        <label>Student ID</label>
+        <input type="number" name="studentId" class="form-control" required />
+    </div>
+    <div class="mb-3">
+        <label>Class Section ID</label>
+        <input type="number" name="classSectionId" class="form-control" required />
+    </div>
+    <div class="mb-3">
+        <label>Notes</label>
+        <textarea name="notes" class="form-control"></textarea>
+    </div>
+    <button type="submit" class="btn btn-primary">Đăng ký</button>
+</form>
